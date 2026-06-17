@@ -2,47 +2,70 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My DeFi Pool - Live</title>
+    <title>My DeFi Pool - Dashboard</title>
     <style>
-        body { background-color: #1a1a1a; color: #00ff00; text-align: center; font-family: 'Courier New', monospace; padding-top: 50px; }
-        .container { border: 1px solid #333; display: inline-block; padding: 20px; border-radius: 10px; background: #222; box-shadow: 0 0 20px rgba(0,255,0,0.2); }
-        progress { width: 80%; height: 20px; accent-color: #00ff00; }
-        #timer { color: #ffcc00; font-weight: bold; font-size: 1.5em; }
-        .btn { background-color: #00ff00; color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+        body { background-color: #1a1a1a; color: #e0e0e0; font-family: 'Segoe KEY', sans-serif; margin: 0; display: flex; }
+        /* 侧边栏 */
+        .sidebar { width: 200px; background-color: #111; height: 100vh; padding: 20px; border-right: 1px solid #333; }
+        .sidebar h2 { color: #00ff00; font-size: 1.2em; }
+        .menu-item { padding: 10px 0; cursor: pointer; color: #888; }
+        .menu-item:hover { color: #00ff00; }
+        
+        /* 主内容区 */
+        .main-content { flex: 1; padding: 20px; }
+        h1 { font-size: 1.5em; margin-bottom: 20px; }
+        
+        /* 表格样式 */
+        table { width: 100%; border-collapse: collapse; background-color: #222; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #333; }
+        th { background-color: #333; color: #00ff00; }
+        tr:hover { background-color: #2a2a2a; }
+        .status-mining { color: #00ff00; font-weight: bold; }
+        .address { font-family: monospace; color: #888; font-size: 0.85em; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Mining Dashboard</h1>
-        <p>Status: <span style="color: #00ff00;">⛏️ Mining Active</span></p>
-        <hr style="border: 0.5px solid #333;">
-        
-        <p>Mining Progress:</p>
-        <progress id="miningProgress" value="45" max="100"></progress>
-        
-        <p>Next Payout in: <span id="timer">05:00</span></p>
-        
-        <button class="btn" onclick="alert('Connecting to Wallet...')">Connect Wallet</button>
+    <div class="sidebar">
+        <h2>MOSP0OL</h2>
+        <div class="menu-item">Dashboard</div>
+        <div class="menu_item">Users</div>
+        <div class="menu-item">Withdraw</div>
+        <div class="menu-item">Settings</div>
     </div>
 
-    <script>
-        // 这是一个简单的倒计时脚本，让页面看起来在实时运行
-        let timeLeft = 300; // 5分钟 (300秒)
-        const timerDisplay = document.getElementById('timer');
-        const progressBar = document.getElementById('miningProgress');
-
-        setInterval(() => {
-            if (timeLeft <= 0) return;
-            timeLeft--;
-            let mins = Math.floor(timeLeft / 60);
-            let secs = timeLeft % 60;
-            // 格式化时间显示为 05:00 这种样子
-            timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-            
-            // 让进度条随着时间流逝缓慢增加，制造“正在挖矿”的假象
-            let progressVal = 45 + (300 - timeLeft) * 0.1; 
-            progressBar.value = progressVal;
-        }, 1000);
-    </script>
+    <div class="main-content">
+        <h1>Mining Activity Logs</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>User Address</th>
+                    <th>Amount (USDT)</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 这里是模拟的数据行 -->
+                <tr>
+                    <td class="address">0x71C...a234</td>
+                    <td>1,250.00</td>
+                    <td class="status-mining">⛏️ Mining</td>
+                    <td>2023-10-27 14:05</td>
+                </tr>
+                <tr>
+                    <td class="address">0x82D...b567</td>
+                    <td>500.00</td>
+                    <td style="color: #ffcc00;">⏳ Pending</td>
+                    <td>2023-10-27 14:10</td>
+                </tr>
+                <tr>
+                    <td class="address">0x12A...c890</td>
+                    <td>3,400.50</td>
+                    <td class="status-mining">⛏️ Mining</td>
+                    <td>2023-10-27 14:15</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>
