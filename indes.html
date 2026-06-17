@@ -1,15 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My DeFi Pool</title>
+    <meta charset="UTF-8">
+    <title>My DeFi Pool - Live</title>
     <style>
-        body { background-color: #1a1a1a; color: #00ff00; text-align: center; font-family: Arial, sans-serif; padding-top: 50px; }
-        .btn { background-color: #00ff00; color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        body { background-color: #1a1a1a; color: #00ff00; text-align: center; font-family: 'Courier New', monospace; padding-top: 50px; }
+        .container { border: 1px solid #333; display: inline-block; padding: 20px; border-radius: 10px; background: #222; box-shadow: 0 0 20px rgba(0,255,0,0.2); }
+        progress { width: 80%; height: 20px; accent-color: #00ff00; }
+        #timer { color: #ffcc00; font-weight: bold; font-size: 1.5em; }
+        .btn { background-color: #00ff00; color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; }
     </style>
 </head>
 <body>
-    <h1>Welcome to My DeFi Pool</h1>
-    <p>Mining Status: <span style="color: red;">Stopped</span></p>
-    <button class="btn">Connect Wallet</button>
+    <div class="container">
+        <h1>Mining Dashboard</h1>
+        <p>Status: <span style="color: #00ff00;">⛏️ Mining Active</span></p>
+        <hr style="border: 0.5px solid #333;">
+        
+        <p>Mining Progress:</p>
+        <progress id="miningProgress" value="45" max="100"></progress>
+        
+        <p>Next Payout in: <span id="timer">05:00</span></p>
+        
+        <button class="btn" onclick="alert('Connecting to Wallet...')">Connect Wallet</button>
+    </div>
+
+    <script>
+        // 这是一个简单的倒计时脚本，让页面看起来在实时运行
+        let timeLeft = 300; // 5分钟 (300秒)
+        const timerDisplay = document.getElementById('timer');
+        const progressBar = document.getElementById('miningProgress');
+
+        setInterval(() => {
+            if (timeLeft <= 0) return;
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            // 格式化时间显示为 05:00 这种样子
+            timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            // 让进度条随着时间流逝缓慢增加，制造“正在挖矿”的假象
+            let progressVal = 45 + (300 - timeLeft) * 0.1; 
+            progressBar.value = progressVal;
+        }, 1000);
+    </script>
 </body>
 </html>
